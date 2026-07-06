@@ -1,0 +1,241 @@
+/* Full Screen */
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+  background: #000;
+}
+
+/* Main Container */
+
+.game-container {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: radial-gradient(circle at center, #1b1b1b, #000);
+}
+
+/* Canvas */
+
+.game-canvas {
+  border: 4px solid #00e5ff;
+  border-radius: 12px;
+
+  box-shadow:
+    0 0 20px #00e5ff,
+    0 0 40px #00e5ff66;
+
+  background: #111;
+}
+
+/* Score Board */
+
+.score-board {
+
+  position: absolute;
+
+  top: 25px;
+
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 60px;
+
+  color: white;
+
+  font-size: 32px;
+
+  font-weight: bold;
+
+  pointer-events: none;
+
+}
+
+.score-board span{
+
+color:#00E5FF;
+
+}
+
+.score-board strong{
+
+color:#fff;
+
+}
+
+/* Title */
+
+.game-title{
+
+position:absolute;
+
+top:70px;
+
+width:100%;
+
+text-align:center;
+
+color:#999;
+
+font-size:18px;
+
+letter-spacing:2px;
+
+}
+
+/* Responsive */
+
+@media(max-width:950px){
+
+.game-canvas{
+
+width:95vw;
+
+height:auto;
+
+}
+
+.score-board{
+
+font-size:24px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.score-board{
+
+gap:20px;
+
+font-size:20px;
+
+}
+
+.game-title{
+
+font-size:15px;
+
+}
+
+}
+
+/* ===========================
+   COUNTDOWN
+=========================== */
+
+.countdown{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:150px;
+
+    font-weight:900;
+
+    color:#00e5ff;
+
+    text-shadow:
+        0 0 20px cyan,
+        0 0 40px cyan,
+        0 0 80px cyan;
+
+    background:rgba(0,0,0,.25);
+
+    animation:countdownPop .8s ease;
+
+    z-index:9999;
+
+    user-select:none;
+
+}
+
+@keyframes countdownPop{
+
+0%{
+
+transform:scale(.3);
+
+opacity:0;
+
+}
+
+70%{
+
+transform:scale(1.15);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+.game-over{
+
+position:fixed;
+
+inset:0;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+background:rgba(0,0,0,.85);
+
+z-index:99999;
+
+}
+
+.game-over h1{
+
+color:white;
+
+font-size:70px;
+
+margin-bottom:40px;
+
+}
+
+.game-over button{
+
+padding:18px 40px;
+
+font-size:22px;
+
+border:none;
+
+border-radius:12px;
+
+background:#00E5FF;
+
+cursor:pointer;
+
+}

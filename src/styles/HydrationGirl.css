@@ -1,0 +1,239 @@
+/* ===========================
+   HYDRATION SCENE
+=========================== */
+
+.hydration-scene{
+
+    position:fixed;
+
+    right:40px;
+
+    bottom:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    z-index:99999;
+
+}
+
+/* ===========================
+   PORTAL
+=========================== */
+
+.portal{
+
+    position:absolute;
+
+    bottom:120px;
+
+    right:70px;
+
+    width:150px;
+
+    height:150px;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+        rgba(0,255,255,.95) 0%,
+        rgba(0,170,255,.55) 45%,
+        rgba(0,80,255,.18) 75%,
+        transparent 100%
+    );
+
+    filter:blur(8px);
+
+    animation:portalPulse 1.5s infinite;
+
+    z-index:-1;
+
+}
+
+/* ===========================
+   GIRL
+=========================== */
+
+.girl-image{
+
+    width:220px;
+
+transform-origin:bottom center;
+
+    user-select:none;
+
+    filter:drop-shadow(0 0 25px cyan);
+
+}
+
+/* ===========================
+   MESSAGE
+=========================== */
+
+.girl-message{
+
+margin-top:10px;
+
+color:white;
+
+font-size:18px;
+
+font-weight:600;
+
+background:none;
+
+box-shadow:none;
+
+padding:0;
+
+text-align:center;
+
+max-width:260px;
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.hydration-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:20px;
+
+}
+
+.drink-btn{
+
+    background:#00BCD4;
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:14px 22px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.drink-btn:hover{
+
+    transform:scale(1.05);
+
+}
+
+.resume-btn{
+
+    background:#4CAF50;
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:14px 22px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.resume-btn:disabled{
+
+    background:#777;
+
+    cursor:not-allowed;
+
+    opacity:.6;
+
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes portalPulse{
+
+0%{
+
+transform:scale(.8);
+
+opacity:.4;
+
+}
+
+50%{
+
+transform:scale(1.15);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:scale(.8);
+
+opacity:.4;
+
+}
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+.girl-image{
+
+width:180px;
+
+}
+
+.girl-message{
+
+font-size:15px;
+
+max-width:240px;
+
+}
+
+.hydration-buttons{
+
+flex-direction:column;
+
+width:100%;
+
+}
+
+.drink-btn,
+.resume-btn{
+
+width:100%;
+
+}
+
+}
